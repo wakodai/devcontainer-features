@@ -45,3 +45,12 @@ check_mcp() {
 check_plugins() {
   check "settings.json のプラグインが入る" grep -q '"document-skills@anthropic-agent-skills"' "$HOME/.claude/plugins/installed_plugins.json"
 }
+
+check_claude() {
+  check "claude が動く" claude --version
+  check "claude はネイティブ版で、本体がコンテナのユーザーのホームにある" \
+    bash -c "[[ \"\$(readlink -f \"\$(command -v claude)\")\" == $HOME/.local/share/claude/versions/* ]]"
+  check "claude の本体と更新の置き場をコンテナのユーザーが書ける" \
+    bash -c "[ -w $HOME/.local/share/claude ] && [ -w $HOME/.local/bin ] && [ \"\$(stat -c %u $HOME/.local/share/claude)\" = \"\$(id -u)\" ]"
+  check "npm 版の claude は入っていない" bash -c "! npm ls -g @anthropic-ai/claude-code >/dev/null 2>&1"
+}

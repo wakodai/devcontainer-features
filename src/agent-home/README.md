@@ -14,7 +14,9 @@ devcontainer の中の Claude Code と Codex に、ホストの設定を読み�
 }
 ```
 
-Claude Code の CLI（`ghcr.io/anthropics/devcontainer-features/claude-code`）、Codex の CLI（`ghcr.io/thamaji/devcontainer-features/codex-cli`）、Node.js（`ghcr.io/devcontainers/features/node`）は、この Feature が依存として入れます。
+Codex の CLI（`ghcr.io/thamaji/devcontainer-features/codex-cli`）と Node.js（`ghcr.io/devcontainers/features/node`）は、この Feature が依存として入れます。
+
+Claude Code の CLI は、この Feature がネイティブ版（`https://claude.ai/install.sh`）を、コンテナのユーザー（`remoteUser`）として入れます。本体と更新の置き場はそのユーザーのホーム（`~/.local/bin`、`~/.local/share/claude`）にあり、`/usr/local/bin/claude` はそこへのリンクです。root で npm から入れると、コンテナのユーザーが本体を書き換えられず、自動更新が失敗するためです。npm 版を入れる Feature（`ghcr.io/anthropics/devcontainer-features/claude-code`）は、一緒に使わないでください。PATH で npm 版のほうが先に見つかります。
 
 ログインはプロジェクトごとに1回です。コンテナの中で、Claude Code は `/login`、Codex は `codex login --device-auth` を実行してください。ホストのログイン情報はコンテナに渡しません。
 

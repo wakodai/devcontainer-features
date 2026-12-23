@@ -1,13 +1,12 @@
 {
     "id": "agent-home",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "name": "Agent Home (Claude Code / Codex)",
     "description": "ホストの Claude Code / Codex の設定を読み取り専用で見せ、ログイン・プラグイン・会話ログをプロジェクトごとにワークスペースの中へ保存します。",
     "documentationURL": "https://github.com/wakodai/devcontainer-features/tree/main/src/agent-home",
     "licenseURL": "https://github.com/wakodai/devcontainer-features/blob/main/LICENSE",
     "dependsOn": {
         "ghcr.io/devcontainers/features/node:1": {},
-        "ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
         "ghcr.io/thamaji/devcontainer-features/codex-cli:1": {}
     },
     "mounts": [

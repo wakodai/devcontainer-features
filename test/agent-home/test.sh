@@ -11,5 +11,6 @@ check_wiring
 check_host_files
 check_mcp
 check_plugins
+check_claude
 
 reportResults
